@@ -1,0 +1,13 @@
+name: PhysioNetMI
+loader: mne
+task: imagined_left_vs_right_fist
+channels: 64
+sampling_rate_hz: 160
+runs: [4, 8, 12]
+labels:
+  T1: left_fist_imagery
+  T2: right_fist_imagery
+  T0: rest
+target_labels: [T1, T2]
+target_sampling_rate_hz: 100
+bandpass_hz: [4.0, 40.0]

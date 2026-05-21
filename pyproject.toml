@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuromfabci"
+version = "0.1.0"
+description = "NeuroMFA-style structural analysis for EEG BCI decoder generalization."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+eeg = [
+    "braindecode",
+    "mne",
+    "moabb",
+    "scikit-learn",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+neuromfa-toy = "neuromfabci.train.run_toy:main"
+neuromfa-bnci-pilot = "neuromfabci.train.run_bnci_pilot:main"
+neuromfa-bnci-csp = "neuromfabci.train.run_bnci_csp_baseline:main"
+neuromfa-exp1-cross-session = "neuromfabci.train.run_experiment1_cross_session:main"
+neuromfa-exp2-loso = "neuromfabci.train.run_experiment2_loso:main"
+neuromfa-exp3-calibration = "neuromfabci.train.run_experiment3_calibration:main"
+neuromfa-label-shuffle-control = "neuromfabci.train.run_label_shuffle_control:main"
+neuromfa-summarize-exp1 = "neuromfabci.analysis.summarize_experiment1:main"
+neuromfa-summarize-exp2 = "neuromfabci.analysis.summarize_experiment2:main"
+neuromfa-summarize-exp3 = "neuromfabci.analysis.summarize_experiment3:main"
+neuromfa-summarize-label-shuffle = "neuromfabci.analysis.summarize_label_shuffle_control:main"
+neuromfa-exp1-stats = "neuromfabci.analysis.experiment1_statistics:main"
+neuromfa-exp1-dynamics = "neuromfabci.analysis.experiment1_dynamics:main"
+neuromfa-exp1-activation = "neuromfabci.analysis.experiment1_activation_comparison:main"
+neuromfa-exp1-shuffled-weights = "neuromfabci.analysis.experiment1_shuffled_weight_control:main"
+neuromfa-exp1-validation-matched = "neuromfabci.analysis.experiment1_validation_matched_pairs:main"
+neuromfa-exp1-random-init = "neuromfabci.analysis.experiment1_random_initialization_control:main"
+neuromfa-exp1-graph-ablation = "neuromfabci.analysis.experiment1_graph_ablation:main"
+neuromfa-exp1-selection-bootstrap = "neuromfabci.analysis.experiment1_seed_selection_bootstrap:main"
+neuromfa-control-synthesis = "neuromfabci.analysis.control_synthesis:main"
+neuromfa-exp3-efficiency = "neuromfabci.analysis.experiment3_calibration_efficiency:main"
+neuromfa-exp1-channel-masking = "neuromfabci.analysis.experiment1_channel_masking:main"
+neuromfa-week8-figures = "neuromfabci.analysis.generate_week8_figures:main"
+neuromfa-section19-figures = "neuromfabci.analysis.generate_section19_figures:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

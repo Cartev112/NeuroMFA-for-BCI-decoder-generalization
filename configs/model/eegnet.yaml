@@ -1,0 +1,5 @@
+name: eegnet
+n_channels: 22
+n_outputs: 4
+n_times: 400
+final_conv_length: auto

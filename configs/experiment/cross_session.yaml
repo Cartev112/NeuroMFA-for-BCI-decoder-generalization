@@ -1,0 +1,22 @@
+name: bnci_cross_session
+dataset: configs/dataset/bnci2014_001.yaml
+models:
+  - configs/model/eegnet.yaml
+  - configs/model/shallowconvnet.yaml
+  - configs/model/deep4net.yaml
+seeds: [1, 2, 3, 4, 5]
+training:
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  max_epochs: 100
+  early_stopping_patience: 20
+  checkpoint_epochs:
+    first_n_every_epoch: 20
+    after_first_n_interval: 5
+neuromfa:
+  graph_type: filter_weight
+  include_inputs: false
+  q_values: [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]
+  radius_quantiles: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]

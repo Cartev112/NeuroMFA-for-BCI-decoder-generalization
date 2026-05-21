@@ -1,0 +1,14 @@
+name: bnci_limited_calibration
+dataset: configs/dataset/bnci2014_001.yaml
+models:
+  - configs/model/eegnet.yaml
+  - configs/model/deep4net.yaml
+target_fractions: [0.0, 0.05, 0.1, 0.25, 0.5, 1.0]
+seeds: [1, 2, 3, 4, 5]
+training:
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  max_epochs: 100
+  early_stopping_patience: 20
